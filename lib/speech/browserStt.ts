@@ -10,7 +10,7 @@ export class BrowserStt implements SttAdapter {
   listen({lang, maxMs = 15000, silenceMs = 2000}: ListenOptions): Promise<{text:string; source:string; speechEndedAt?:number}> {
     const Constructor = constructor(); if (!Constructor) return Promise.reject(new Error("Speech recognition is unsupported"));
     return new Promise((resolve,reject) => {
-      const rec = new Constructor(); this.current = rec; rec.lang = lang === "hi" ? "hi-IN" : "en-IN"; rec.interimResults = true; rec.continuous = true;
+      const rec = new Constructor(); this.current = rec; rec.lang = lang === "hi" ? "hi-IN" : lang === "gu" ? "gu-IN" : "en-IN"; rec.interimResults = true; rec.continuous = true;
       let text = "", settled = false; let silence: ReturnType<typeof setTimeout>;
       const finish = (error?: Error) => { if (settled) return; settled = true; clearTimeout(max); clearTimeout(silence); this.current = null; if (error) reject(error); else resolve({text:text.trim(),source:"browser",speechEndedAt:Date.now()}); };
       const stop = () => { try { rec.stop(); } catch { finish(); } };

@@ -10,7 +10,7 @@ async function main() {
   const fixtures: Fixture[] = JSON.parse(await readFile(index < 0 ? "data/eval_set.json" : process.argv[index + 1], "utf8"));
   const results = await Promise.all(fixtures.map(async f => {
     const question = questions.find(q => q.id === f.questionId);
-    if (!question || !LABELS.includes(f.expected_label) || !["hi", "en"].includes(f.lang) || !["synthetic", "real"].includes(f.source)) throw new Error(`Invalid fixture: ${f.id}`);
+    if (!question || !LABELS.includes(f.expected_label) || !["hi", "en", "gu"].includes(f.lang) || !["synthetic", "real"].includes(f.source)) throw new Error(`Invalid fixture: ${f.id}`);
     return { ...f, actual: (await diagnose(question, f.transcript, { lang: f.lang })).misconception };
   }));
   const rate = (a: number, b: number) => b ? `${(100 * a / b).toFixed(1)}% (${a}/${b})` : "n/a (0/0)";

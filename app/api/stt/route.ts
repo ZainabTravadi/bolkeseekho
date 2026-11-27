@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     const buffer = new Uint8Array(total); let offset = 0; for (const chunk of chunks) { buffer.set(chunk,offset); offset += chunk.length; }
     const form = await new Request(request.url, { method:"POST", headers:{ "content-type":request.headers.get("content-type") || "" }, body:buffer }).formData();
     const audio = form.get("audio"), lang = form.get("lang");
-    if (!(audio instanceof Blob) || !audio.type.toLowerCase().startsWith("audio/") || (lang !== "hi" && lang !== "en")) return Response.json({ error: "Invalid audio or language" }, {status:400});
+    if (!(audio instanceof Blob) || !audio.type.toLowerCase().startsWith("audio/") || (lang !== "hi" && lang !== "en" && lang !== "gu")) return Response.json({ error: "Invalid audio or language" }, {status:400});
     if (audio.size > MAX) return Response.json({error:"Audio exceeds 2 MB"},{status:413});
     const duration = wavDuration(new Uint8Array(await audio.arrayBuffer()));
     if (duration === null) return Response.json({error:"Please provide PCM WAV audio"},{status:400});

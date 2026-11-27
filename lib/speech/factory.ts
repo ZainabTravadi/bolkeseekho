@@ -4,10 +4,12 @@ import { BrowserTts } from "./browserTts";
 import { ServerStt } from "./serverStt";
 import { ServerTts } from "./serverTts";
 import { FallbackError, type ListenOptions, type SttAdapter, type TtsAdapter } from "./types";
+import { isOffline, withTimeout } from "./timeout";
 type Config = { stt:"sarvam"|"browser"; tts:"sarvam"|"browser" };
 let cached: Promise<Config> | undefined;
 function config(): Promise<Config> {
-  return cached ??= fetch("/api/config").then(async r => { if (!r.ok) throw new Error(); const data = await r.json(); return {stt:data.stt === "sarvam" ? "sarvam" : "browser", tts:data.tts === "sarvam" ? "sarvam" : "browser"} as Config; }).catch(() => ({stt:"browser",tts:"browser"}));
+  if (isOffline()) return Promise.resolve({stt:"browser",tts:"browser"});
+  return cached ??= withTimeout(fetch("/api/config"),5000).then(async r => { if (!r.ok) throw new Error(); const data = await r.json(); return {stt:data.stt === "sarvam" ? "sarvam" : "browser", tts:data.tts === "sarvam" ? "sarvam" : "browser"} as Config; }).catch(() => { cached=undefined; return {stt:"browser",tts:"browser"}; });
 }
 export function resetSpeechConfig() { cached = undefined; }
 export async function getStt(lang:Lang): Promise<SttAdapter & {voiceAvailable:boolean; source:string}> {
@@ -20,10 +22,10 @@ export async function getStt(lang:Lang): Promise<SttAdapter & {voiceAvailable:bo
     async listen(opts:ListenOptions) {
       cancelled = false;
       for (const adapter of adapters) {
-        if (!adapter.isAvailable()) continue;
+        if ((adapter === server && isOffline()) || !adapter.isAvailable()) continue;
         current = adapter;
-        try { const result = await adapter.listen({...opts,lang}); chain.source = result.source; return result; }
-        catch (error) { if (cancelled || !(error instanceof FallbackError)) throw error; }
+        try { const result = await withTimeout(adapter.listen({...opts,lang}),Math.max(1000,(opts.maxMs ?? 15000)+18000),()=>adapter.cancel()); chain.source = result.source; return result; }
+        catch (error) { if (cancelled) throw error; if (adapter === browser && !(error instanceof FallbackError)) throw error; }
       }
       chain.source = "unsupported"; throw new Error("Speech recognition is unsupported");
     },
@@ -39,10 +41,10 @@ export async function getTts(lang:Lang): Promise<TtsAdapter & {voiceAvailable:bo
     async speak(text:string) {
       cancelled = false;
       for (const adapter of adapters) {
-        if (!adapter.isAvailable()) continue;
+        if ((adapter === server && isOffline()) || !adapter.isAvailable()) continue;
         current = adapter;
-        try { await adapter.speak(text,lang); chain.source = adapter === server ? "sarvam" : "browser"; return; }
-        catch (error) { if (cancelled || !(error instanceof FallbackError)) throw error; }
+        try { await withTimeout(adapter.speak(text,lang),15000,()=>adapter.cancel()); chain.source = adapter === server ? "sarvam" : "browser"; return; }
+        catch (error) { if (cancelled) throw error; if (adapter === browser && !(error instanceof FallbackError)) throw error; }
       }
       chain.source = "unsupported"; throw new Error("Speech synthesis is unsupported");
     },
