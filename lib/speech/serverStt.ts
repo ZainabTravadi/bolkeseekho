@@ -19,7 +19,7 @@ export class ServerStt implements SttAdapter {
       stream = await navigator.mediaDevices.getUserMedia({audio:true});
       if (controller.signal.aborted) throw new Error("Cancelled");
       context = new AudioContext(); const source = context.createMediaStreamSource(stream), analyser = context.createAnalyser(); analyser.fftSize = 2048; source.connect(analyser);
-      const recorder = new MediaRecorder(stream); const chunks: BlobPart[] = [];
+      const recorder = new MediaRecorder(stream); const chunks: BlobPart[] = []; let speechEndedAt=0;
       const blob = await new Promise<Blob>((resolve,reject) => {
         let stopped = false, lastSound = Date.now(); const data = new Float32Array(analyser.fftSize);
         const stop = () => { if (!stopped) { stopped=true; if (recorder.state !== "inactive") recorder.stop(); } };
@@ -30,7 +30,7 @@ export class ServerStt implements SttAdapter {
         controller.signal.addEventListener("abort",abort,{once:true});
         recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
         recorder.onerror = () => { cleanup(); reject(new Error("Recording failed")); };
-        recorder.onstop = () => { cleanup(); resolve(new Blob(chunks,{type:recorder.mimeType})); };
+        recorder.onstop = () => { speechEndedAt=Date.now(); cleanup(); resolve(new Blob(chunks,{type:recorder.mimeType})); };
         try { recorder.start(); } catch { cleanup(); reject(new Error("Recording failed")); }
       });
       const decoded = await context.decodeAudioData(await blob.arrayBuffer());
@@ -42,7 +42,7 @@ export class ServerStt implements SttAdapter {
       if (!response.ok) throw new FallbackError();
       const result: unknown = await response.json();
       if (!result || typeof result !== "object" || !("text" in result) || typeof result.text !== "string") throw new FallbackError();
-      return {text:result.text,source:"sarvam"};
+      return {text:result.text,source:"sarvam",speechEndedAt};
     } catch (error) { if (controller.signal.aborted) throw new Error("Cancelled"); if (error instanceof DOMException && error.name === "NotAllowedError") throw new Error("Microphone permission denied"); throw new FallbackError(); }
     finally { stream?.getTracks().forEach(track => track.stop()); if (context) await context.close().catch(() => {}); if (this.controller === controller) this.controller = null; }
   }
