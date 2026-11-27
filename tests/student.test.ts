@@ -36,7 +36,7 @@ describe("session store",()=>{
     const changed=vi.fn(), unsubscribe=subscribe(changed); const id=nextStudentId(); expect(id).toBe("S21");
     let s=diagnosed(confirm(hear(start(),"14 ji"))); s=flowReducer(s,{type:"FOLLOWUP_READY"}); s=flowReducer(s,{type:"FOLLOWUP_HEARD",text:"14 ji",now:200});
     addSession({id,lang:"en",completedAt:"2026-01-01",results:[s.result!]}); expect(listSessions()).toHaveLength(1);
-    overrideLabel(id,questions[0].id,"borrowing"); expect(listSessions()[0].results[0].diagnosis.misconception).toBe("borrowing"); expect(changed).toHaveBeenCalledTimes(3);
+    overrideLabel(id,questions[0].id,"borrowing"); expect(listSessions()[0].results[0].teacherLabel).toBe("borrowing"); expect(listSessions()[0].results[0].diagnosis.misconception).toBe("mastered"); expect(changed).toHaveBeenCalledTimes(3);
     unsubscribe(); clearAll(); expect(listSessions()).toEqual([]); expect(changed).toHaveBeenCalledTimes(3);
   });
   it("uses memory when storage is blocked",()=>{ vi.stubGlobal("window",{localStorage:{getItem(){throw new Error("blocked");},setItem(){throw new Error("blocked");}}}); expect(()=>nextStudentId()).not.toThrow(); expect(listSessions()).toEqual([]); });

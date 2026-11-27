@@ -1,0 +1,2062 @@
+[
+  {
+    "id": "S01",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "24, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 24,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "24, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "44, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "38, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "38, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "32, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "32, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "44, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "24, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 24,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "24, udhaar liya par tens wahi rakha",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "44, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "38, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "38, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "32, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "32, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "44, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "24, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 24,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "24, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "44, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "38, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "38, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "32, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "32, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "44, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "24, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 24,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "24, udhaar liya par tens wahi rakha",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "44, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "38, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "38, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "32, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "32, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "44, udhaar liya par tens wahi rakha",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, udhaar liya par tens wahi rakha",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "24, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 24,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "24, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "44, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "38, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "38, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "32, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "32, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "44, उधार लिया लेकिन दहाई वही रखी",
+        "confirmedAnswer": 44,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "borrowing",
+          "confidence": 0.9,
+          "evidence": "44, उधार लिया लेकिन दहाई वही रखी",
+          "follow_up_question": "",
+          "teacher_note": "Review reducing the tens after borrowing."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "26, bade mein se chota minus kiya",
+        "confirmedAnswer": 26,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "26, bade mein se chota minus kiya",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "46, bade mein se chota minus kiya",
+        "confirmedAnswer": 46,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "46, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "32, bade mein se chota minus kiya",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "32, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "38, bade mein se chota minus kiya",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "38, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "46, bade mein se chota minus kiya",
+        "confirmedAnswer": 46,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "46, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "26, बड़े में से छोटा घटाया",
+        "confirmedAnswer": 26,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "26, बड़े में से छोटा घटाया",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "46, बड़े में से छोटा घटाया",
+        "confirmedAnswer": 46,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "46, बड़े में से छोटा घटाया",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "32, बड़े में से छोटा घटाया",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "32, बड़े में से छोटा घटाया",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "38, बड़े में से छोटा घटाया",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "38, बड़े में से छोटा घटाया",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "46, बड़े में से छोटा घटाया",
+        "confirmedAnswer": 46,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "46, बड़े में से छोटा घटाया",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "26, bade mein se chota minus kiya",
+        "confirmedAnswer": 26,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "26, bade mein se chota minus kiya",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "46, bade mein se chota minus kiya",
+        "confirmedAnswer": 46,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "46, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "32, bade mein se chota minus kiya",
+        "confirmedAnswer": 32,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "32, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "38, bade mein se chota minus kiya",
+        "confirmedAnswer": 38,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "38, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "46, bade mein se chota minus kiya",
+        "confirmedAnswer": 46,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "reversed_subtraction",
+          "confidence": 0.9,
+          "evidence": "46, bade mein se chota minus kiya",
+          "follow_up_question": "",
+          "teacher_note": "Review the order of subtraction in each column."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "10, दहाई और इकाई मिलाकर किया",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, दहाई और इकाई मिलाकर किया",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "10, दहाई और इकाई मिलाकर किया",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, दहाई और इकाई मिलाकर किया",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "10, दहाई और इकाई मिलाकर किया",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, दहाई और इकाई मिलाकर किया",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "10, दहाई और इकाई मिलाकर किया",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, दहाई और इकाई मिलाकर किया",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "10, दहाई और इकाई मिलाकर किया",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, दहाई और इकाई मिलाकर किया",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "10, tens aur ones mila diye",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, tens aur ones mila diye",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "10, tens aur ones mila diye",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, tens aur ones mila diye",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "10, tens aur ones mila diye",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, tens aur ones mila diye",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "10, tens aur ones mila diye",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, tens aur ones mila diye",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "10, tens aur ones mila diye",
+        "confirmedAnswer": 10,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "place_value",
+          "confidence": 0.6,
+          "evidence": "10, tens aur ones mila diye",
+          "follow_up_question": "",
+          "teacher_note": "Review tens and ones together."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "मुझे नहीं पता",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "मुझे नहीं पता",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "मुझे समझ नहीं आया",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "मुझे नहीं पता",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "मुझे नहीं पता",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "मुझे नहीं पता",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "मुझे नहीं पता",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "मुझे नहीं पता",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "मुझे नहीं पता",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "मुझे नहीं पता",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "मुझे नहीं पता",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "mujhe nahi pata",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "mujhe nahi pata",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "मुझे समझ नहीं आया",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "mujhe nahi pata",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "mujhe nahi pata",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "mujhe nahi pata",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "mujhe nahi pata",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "mujhe nahi pata",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "mujhe nahi pata",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "mujhe nahi pata",
+        "confirmedAnswer": null,
+        "diagnosis": {
+          "answer_correct": false,
+          "misconception": "needs_review",
+          "confidence": 0.2,
+          "evidence": "mujhe nahi pata",
+          "follow_up_question": "",
+          "teacher_note": "Review the response with the student."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, maine ghata kar nikala",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, maine ghata kar nikala",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, maine ghata kar nikala",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, maine ghata kar nikala",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, maine ghata kar nikala",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, maine ghata kar nikala",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, maine ghata kar nikala",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, maine ghata kar nikala",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, maine ghata kar nikala",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, maine ghata kar nikala",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, maine ghata kar nikala",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, maine ghata kar nikala",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, मैंने घटाकर जवाब निकाला",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, मैंने घटाकर जवाब निकाला",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "lang": "hi",
+    "source": "demo",
+    "completedAt": "2026-01-01T00:00:00.000Z",
+    "results": [
+      {
+        "questionId": "52-38",
+        "transcript": "14, maine ghata kar nikala",
+        "confirmedAnswer": 14,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "14, maine ghata kar nikala",
+          "follow_up_question": "तुमने जवाब कैसे निकाला?",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "14, अब फिर से घटाया",
+        "followUpImproved": true,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "61-27",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "73-45",
+        "transcript": "28, maine ghata kar nikala",
+        "confirmedAnswer": 28,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "28, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "40-18",
+        "transcript": "22, maine ghata kar nikala",
+        "confirmedAnswer": 22,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "22, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      },
+      {
+        "questionId": "83-49",
+        "transcript": "34, maine ghata kar nikala",
+        "confirmedAnswer": 34,
+        "diagnosis": {
+          "answer_correct": true,
+          "misconception": "mastered",
+          "confidence": 0.9,
+          "evidence": "34, maine ghata kar nikala",
+          "follow_up_question": "",
+          "teacher_note": "The answer is correct; listen to the explanation."
+        },
+        "followUpText": "",
+        "followUpImproved": false,
+        "provider": "rules",
+        "sttSource": "demo",
+        "latencyMs": 0,
+        "retries": 0
+      }
+    ]
+  }
+]
