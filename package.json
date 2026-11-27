@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "eval": "tsx scripts/eval.ts"
+    "eval": "tsx scripts/eval.ts",
+    "sarvam:smoke": "tsx scripts/sarvam-smoke.ts"
   },
   "dependencies": {
     "next": "^15.5.0",
