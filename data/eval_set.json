@@ -1,0 +1,282 @@
+[
+  {
+    "id": "s01",
+    "questionId": "52-38",
+    "transcript": "24, kyunki 2 mein se 8 nahi hota toh maine 12 liya, 12 minus 8 is 4, aur 5 minus 3 is 2",
+    "lang": "en",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s02",
+    "questionId": "52-38",
+    "transcript": "26, 8 minus 2 is 6 aur 5 minus 3 is 2, bade number mein se chota nikala",
+    "lang": "en",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s03",
+    "questionId": "52-38",
+    "transcript": "chaudah",
+    "lang": "en",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s04",
+    "questionId": "52-38",
+    "transcript": "the answer is 14 because I borrowed",
+    "lang": "en",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s05",
+    "questionId": "52-38",
+    "transcript": "24",
+    "lang": "en",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s06",
+    "questionId": "61-27",
+    "transcript": "46, 7 minus 1 is 6 and 6 minus 2 is 4",
+    "lang": "en",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s07",
+    "questionId": "61-27",
+    "transcript": "44, 11 minus 7 is 4 aur 6 minus 2 is 4",
+    "lang": "en",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s08",
+    "questionId": "73-45",
+    "transcript": "29",
+    "lang": "en",
+    "expected_label": "careless_slip",
+    "source": "synthetic"
+  },
+  {
+    "id": "s09",
+    "questionId": "73-45",
+    "transcript": "82",
+    "lang": "en",
+    "expected_label": "careless_slip",
+    "source": "synthetic"
+  },
+  {
+    "id": "s10",
+    "questionId": "40-18",
+    "transcript": "32 because zero se 8 nahi nikalta toh 10 liya",
+    "lang": "en",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s11",
+    "questionId": "40-18",
+    "transcript": "mujhe nahi pata",
+    "lang": "en",
+    "expected_label": "needs_review",
+    "source": "synthetic"
+  },
+  {
+    "id": "s12",
+    "questionId": "83-49",
+    "transcript": "",
+    "lang": "en",
+    "expected_label": "needs_review",
+    "source": "synthetic"
+  },
+  {
+    "id": "s13",
+    "questionId": "83-49",
+    "transcript": "73, tens mein 8 minus 4 aur ones mein ...",
+    "lang": "en",
+    "expected_label": "place_value",
+    "source": "synthetic"
+  },
+  {
+    "id": "s14",
+    "questionId": "52-38",
+    "transcript": "seventy",
+    "lang": "en",
+    "expected_label": "needs_review",
+    "source": "synthetic"
+  },
+  {
+    "id": "s15",
+    "questionId": "52-38",
+    "transcript": "चौदह",
+    "lang": "hi",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s16",
+    "questionId": "52-38",
+    "transcript": "चौबीस उधार लिया",
+    "lang": "hi",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s17",
+    "questionId": "52-38",
+    "transcript": "छब्बीस",
+    "lang": "hi",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s18",
+    "questionId": "61-27",
+    "transcript": "चौंतीस",
+    "lang": "hi",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s19",
+    "questionId": "61-27",
+    "transcript": "चवालीस उधार लिया",
+    "lang": "hi",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s20",
+    "questionId": "61-27",
+    "transcript": "छियालीस",
+    "lang": "hi",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s21",
+    "questionId": "73-45",
+    "transcript": "अट्ठाईस",
+    "lang": "hi",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s22",
+    "questionId": "73-45",
+    "transcript": "38 borrow",
+    "lang": "en",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s23",
+    "questionId": "73-45",
+    "transcript": "32 bada chota",
+    "lang": "en",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s24",
+    "questionId": "40-18",
+    "transcript": "बाईस",
+    "lang": "hi",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s25",
+    "questionId": "40-18",
+    "transcript": "38 उल्टा",
+    "lang": "hi",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s26",
+    "questionId": "83-49",
+    "transcript": "34",
+    "lang": "en",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s27",
+    "questionId": "83-49",
+    "transcript": "44 udhaar",
+    "lang": "en",
+    "expected_label": "borrowing",
+    "source": "synthetic"
+  },
+  {
+    "id": "s28",
+    "questionId": "83-49",
+    "transcript": "46 smaller",
+    "lang": "en",
+    "expected_label": "reversed_subtraction",
+    "source": "synthetic"
+  },
+  {
+    "id": "s29",
+    "questionId": "52-38",
+    "transcript": "15",
+    "lang": "en",
+    "expected_label": "careless_slip",
+    "source": "synthetic"
+  },
+  {
+    "id": "s30",
+    "questionId": "52-38",
+    "transcript": "41",
+    "lang": "en",
+    "expected_label": "careless_slip",
+    "source": "synthetic"
+  },
+  {
+    "id": "s31",
+    "questionId": "61-27",
+    "transcript": "75 place value",
+    "lang": "en",
+    "expected_label": "place_value",
+    "source": "synthetic"
+  },
+  {
+    "id": "s32",
+    "questionId": "40-18",
+    "transcript": "???",
+    "lang": "en",
+    "expected_label": "needs_review",
+    "source": "synthetic"
+  },
+  {
+    "id": "s33",
+    "questionId": "73-45",
+    "transcript": "answer is twenty eight",
+    "lang": "en",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s34",
+    "questionId": "83-49",
+    "transcript": "जवाब है ३४",
+    "lang": "hi",
+    "expected_label": "mastered",
+    "source": "synthetic"
+  },
+  {
+    "id": "s35",
+    "questionId": "52-38",
+    "transcript": "14 or 24",
+    "lang": "en",
+    "expected_label": "needs_review",
+    "source": "synthetic"
+  }
+]
