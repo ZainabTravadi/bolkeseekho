@@ -1,5 +1,7 @@
 # BolKeSeekho
 
+[![CI](https://github.com/ZainabTravadi/bolkeseekho/actions/workflows/ci.yml/badge.svg)](https://github.com/ZainabTravadi/bolkeseekho/actions/workflows/ci.yml)
+
 A voice-first subtraction activity that helps teachers review a child's likely reasoning.
 
 ## Why voice
