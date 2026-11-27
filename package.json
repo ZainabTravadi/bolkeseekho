@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "eval": "tsx scripts/eval.ts",
+    "eval:report": "tsx scripts/eval-report.ts",
     "sarvam:smoke": "tsx scripts/sarvam-smoke.ts"
   },
   "dependencies": {
