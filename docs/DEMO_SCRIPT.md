@@ -16,7 +16,7 @@
 | 0:50–1:10 | Confirm the recognised number with Yes. Show the likely borrowing reason and the spoken follow-up. |
 | 1:10–1:30 | Answer the follow-up aloud; show the feedback. For the reversed-columns example, restart and say “छब्बीस, आठ में से दो और पाँच में से तीन।” |
 | 1:30–1:50 | Give silence twice or use the labelled empty demo input. Show teacher review needed; no confident reason is invented. |
-| 1:50–2:30 | Complete a separate five-question real-voice session, then show Live sessions on the teacher map. Open a group and demonstrate a teacher override. Presenter sessions containing demo inputs are not saved as live data. |
+| 1:50–2:30 | Show the Presenter group updating after an answer; demo inputs are labelled. Show Live sessions with voice answers, open a group and demonstrate a teacher override. |
 | 2:30–3:00 | Close: “Speech and network availability, the microphone and teacher review matter. A teacher pilot is planned; we have not established real-world accuracy.” |
 
 Other exact answer example: “चौदह” or “the answer is fourteen” for 52 − 38. The demo shortcuts use synthetic inputs; the diagnosis still comes from the app.

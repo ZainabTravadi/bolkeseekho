@@ -6,7 +6,7 @@ import { flowReducer, initialFlow } from "@/lib/flow";
 import { forgotToReduceTens, questions, reversedColumns } from "@/lib/questions";
 import { studentDiagnosis } from "@/lib/studentDiagnosis";
 import { extractAnswer } from "@/lib/parse";
-import { addSession, nextStudentId } from "@/lib/store";
+import { saveAnswer, nextStudentId } from "@/lib/store";
 import { getStt, getTts } from "@/lib/speech/factory";
 import type { Lang } from "@/lib/types";
 import { guEnabled, LanguageSwitcher } from "./LanguageSwitcher";
@@ -22,7 +22,7 @@ export default function StudentExperience() {
   const sampleRef=useRef<(text:string)=>void>(()=>{});
   const studentId=useRef<string|null>(null), generation=useRef(0), activeStt=useRef<Awaited<ReturnType<typeof getStt>>|null>(null), activeTts=useRef<Awaited<ReturnType<typeof getTts>>|null>(null);
   const tapLock=useRef(false);
-  const usedDemoInput=useRef(false);
+  const demoFollowUp=useRef(false);
   const q=questions[Math.min(flow.index,questions.length-1)], t=copy(lang);
   useEffect(() => {
     const runGeneration = generation;
@@ -50,6 +50,7 @@ export default function StudentExperience() {
   useEffect(()=>{ if (window.parent === window || new URLSearchParams(location.search).get("presenter") !== "1") return; const receive=(event:MessageEvent)=>{ if (event.origin === location.origin && event.source === window.parent && event.data?.type === "bolke-presenter") commandRef.current(event.data); }; window.addEventListener("message",receive); return ()=>window.removeEventListener("message",receive); },[]);
   useEffect(()=>{ if (window.parent === window || new URLSearchParams(location.search).get("presenter") !== "1") return; const key=(event:KeyboardEvent)=>{ if (!event.ctrlKey && !event.metaKey && !event.altKey && !/INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement)?.tagName ?? "")) window.parent.postMessage({type:"bolke-shortcut",key:event.key},location.origin); }; window.addEventListener("keydown",key); return ()=>window.removeEventListener("keydown",key); },[]);
   useEffect(()=>{ if (window.parent !== window && new URLSearchParams(location.search).get("presenter") === "1") window.parent.postMessage({type:"bolke-flow",stage:flow.stage,index:flow.index,transcript:flow.transcript,answer:flow.answer,source:flow.sttSource,diagnosis:flow.result?.diagnosis ?? null,latencyMs:flow.result?.latencyMs ?? null},location.origin); },[flow]);
+  useEffect(()=>{ if (flow.result && studentId.current) saveAnswer(studentId.current,lang,flow.result,flow.result.sttSource === "demo" || demoFollowUp.current ? "demo_input" : "voice",flow.index === questions.length-1 && flow.stage === "showingResult"); },[flow.result,flow.index,flow.stage,lang]);
   async function speak(text:string, selectedLang=lang) {
     const turn=generation.current;
     try { const adapter=await getTts(selectedLang); if (turn !== generation.current || document.hidden) return "unsupported"; activeTts.current=adapter; if (adapter.voiceAvailable) { await adapter.speak(text,selectedLang); if (turn === generation.current) setTtsSource(adapter.source); return adapter.source; } } catch { /* Visual flow remains available. */ }
@@ -86,26 +87,21 @@ export default function StudentExperience() {
   }
   function sample(text:string) {
     if (tapLock.current) return; tapLock.current=true;
-    usedDemoInput.current=true;
-    if (flow.stage === "followUpListening") { dispatch({type:"FOLLOWUP_HEARD",text,now:Date.now(),lang}); void speak(t.praise); return; }
+    if (flow.stage === "followUpListening") { demoFollowUp.current=true; dispatch({type:"FOLLOWUP_HEARD",text,now:Date.now(),lang}); void speak(t.praise); return; }
     if (flow.stage === "error") dispatch({type:"RETRY"});
     dispatch({type:"LISTEN"}); dispatch({type:"HEARD",text,source:"demo",now:Date.now(),lang}); if (flow.retries >= 1 && (text.trim().length < 3 || extractAnswer(text,q,lang).value === null)) void speak(t.teacherWillCheck);
   }
   function next() {
     if (!flow.result || tapLock.current) return; tapLock.current=true;
-    if (flow.index === questions.length-1 && studentId.current) {
-      const results=[...flow.results,flow.result];
-      const presenter=new URLSearchParams(location.search).get("presenter") === "1";
-      if (!presenter || (!usedDemoInput.current && !results.some(result=>result.sttSource === "demo"))) addSession({id:studentId.current,lang,completedAt:new Date().toISOString(),results});
-    }
+    demoFollowUp.current=false;
     dispatch({type:"NEXT"});
     if (flow.index + 1 < questions.length) void speak(questions[flow.index+1][lang]);
   }
-  function reset() { generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); studentId.current=nextStudentId(); usedDemoInput.current=false; if (presenterInput) { setPresenterInput(false); setDemo(!available); } dispatch({type:"RESET"}); }
+  function reset() { generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); studentId.current=nextStudentId(); demoFollowUp.current=false; if (presenterInput) { setPresenterInput(false); setDemo(!available); } dispatch({type:"RESET"}); }
   commandRef.current=(data)=>{
     if (data.action === "lang" && (data.value === "hi" || data.value === "en")) changeLang(data.value);
     if (data.action === "case" && ["14 ji","24 ji","26 ji",""].includes(data.value ?? "invalid")) {
-      generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); tapLock.current=false; usedDemoInput.current=false; studentId.current=nextStudentId(); setDemo(true); setPresenterInput(true); setPendingSample(data.value ?? ""); setPendingCount(data.value === "" ? 2 : 1); dispatch({type:"RESET"}); dispatch({type:"START"});
+      generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); tapLock.current=false; demoFollowUp.current=false; studentId.current=nextStudentId(); setDemo(true); setPresenterInput(true); setPendingSample(data.value ?? ""); setPendingCount(data.value === "" ? 2 : 1); dispatch({type:"RESET"}); dispatch({type:"START"});
     }
     if (data.action === "followup" && flow.stage === "followUpListening") { tapLock.current=false; sample(`${q.correct} ji`); }
   };

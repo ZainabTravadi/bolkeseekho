@@ -1,8 +1,9 @@
 import type { Result } from "./flow";
 import type { Label, Lang } from "./types";
 
-export type StoredResult = Result & { teacherLabel?:Label };
-export type Session = { id:string; lang:Lang; completedAt:string; source?:"live"; results:StoredResult[] };
+export type InputSource = "voice" | "demo_input";
+export type StoredResult = Result & { teacherLabel?:Label; inputSource?:InputSource };
+export type Session = { id:string; lang:Lang; completedAt:string; source?:"live"; status?:"in_progress"|"complete"; results:StoredResult[] };
 type Data = { nextId:number; sessions:Session[] };
 const KEY = "bolkeseekho.sessions.v1";
 let memory:Data = {nextId:21,sessions:[]};
@@ -22,7 +23,19 @@ function write(value:Data) {
 }
 export function nextStudentId():string { const data=read(); const id=`S${data.nextId}`; write({...data,nextId:data.nextId+1}); return id; }
 export function addSession(session:Session):void { const data=read(); write({...data,sessions:[...data.sessions,{...session,source:"live"}]}); }
-export function listSessions():Session[] { return structuredClone(read().sessions); }
+const normalize = (session:Session):Session => ({...session,status:session.status ?? "complete",results:session.results.map(result=>({...result,inputSource:result.inputSource ?? (result.sttSource === "demo" ? "demo_input" : "voice")}))});
+export function listSessions():Session[] { return structuredClone(read().sessions.map(normalize)); }
+export function saveAnswer(id:string, lang:Lang, result:Result, inputSource:InputSource, complete:boolean):void {
+  const data=read(), index=data.sessions.findIndex(session=>session.id===id);
+  const session=index < 0 ? {id,lang,completedAt:new Date().toISOString(),source:"live" as const,status:"in_progress" as const,results:[]} : normalize(data.sessions[index]);
+  const previous=session.results.find(answer=>answer.questionId===result.questionId);
+  const answer:StoredResult={...result,inputSource,...(previous?.teacherLabel ? {teacherLabel:previous.teacherLabel} : {})};
+  const results=previous ? session.results.map(item=>item.questionId===result.questionId ? answer : item) : [...session.results,answer];
+  const updated:Session={...session,lang,results,status:complete || session.status === "complete" ? "complete" : "in_progress",completedAt:complete ? new Date().toISOString() : session.completedAt};
+  if (index >= 0 && JSON.stringify(normalize(data.sessions[index])) === JSON.stringify(updated)) return;
+  const sessions=[...data.sessions]; if (index < 0) sessions.push(updated); else sessions[index]=updated;
+  write({...data,sessions});
+}
 export function overrideLabel(sessionId:string, questionId:string, label:Label):void {
   const data=read(); write({...data,sessions:data.sessions.map(s => s.id === sessionId ? {...s,results:s.results.map(r => r.questionId === questionId ? {...r,teacherLabel:label} : r)} : s)});
 }
