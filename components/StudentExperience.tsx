@@ -17,8 +17,12 @@ export default function StudentExperience() {
   const [lang,setLang]=useState<Lang>("hi");
   const [demo,setDemo]=useState(false), [available,setAvailable]=useState<boolean|null>(null), [debug,setDebug]=useState(false), [followListening,setFollowListening]=useState(false);
   const [ttsSource,setTtsSource]=useState("unsupported"), [lastTtsSource,setLastTtsSource]=useState("unsupported");
+  const [presenterInput,setPresenterInput]=useState(false), [pendingSample,setPendingSample]=useState<string|null>(null), [pendingCount,setPendingCount]=useState(0);
+  const commandRef=useRef<(data: { action:string; value?:string })=>void>(()=>{});
+  const sampleRef=useRef<(text:string)=>void>(()=>{});
   const studentId=useRef<string|null>(null), generation=useRef(0), activeStt=useRef<Awaited<ReturnType<typeof getStt>>|null>(null), activeTts=useRef<Awaited<ReturnType<typeof getTts>>|null>(null);
   const tapLock=useRef(false);
+  const usedDemoInput=useRef(false);
   const q=questions[Math.min(flow.index,questions.length-1)], t=copy(lang);
   useEffect(() => {
     const runGeneration = generation;
@@ -43,6 +47,9 @@ export default function StudentExperience() {
   useEffect(() => { let alive=true; getStt(lang).then(adapter => { if (alive) { setAvailable(adapter.voiceAvailable); if (!adapter.voiceAvailable) setDemo(true); } }); return () => { alive=false; }; },[lang]);
   useEffect(() => { document.documentElement.lang=lang; window.dispatchEvent(new Event("bolkeseekho-language")); },[lang]);
   const changeLang = (next:Lang) => { setLang(next); document.documentElement.lang=next; try { localStorage.setItem("bolkeseekho.lang",next); window.dispatchEvent(new Event("bolkeseekho-language")); } catch { /* Keep the current selection in memory. */ } };
+  useEffect(()=>{ if (window.parent === window || new URLSearchParams(location.search).get("presenter") !== "1") return; const receive=(event:MessageEvent)=>{ if (event.origin === location.origin && event.source === window.parent && event.data?.type === "bolke-presenter") commandRef.current(event.data); }; window.addEventListener("message",receive); return ()=>window.removeEventListener("message",receive); },[]);
+  useEffect(()=>{ if (window.parent === window || new URLSearchParams(location.search).get("presenter") !== "1") return; const key=(event:KeyboardEvent)=>{ if (!event.ctrlKey && !event.metaKey && !event.altKey && !/INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement)?.tagName ?? "")) window.parent.postMessage({type:"bolke-shortcut",key:event.key},location.origin); }; window.addEventListener("keydown",key); return ()=>window.removeEventListener("keydown",key); },[]);
+  useEffect(()=>{ if (window.parent !== window && new URLSearchParams(location.search).get("presenter") === "1") window.parent.postMessage({type:"bolke-flow",stage:flow.stage,index:flow.index,transcript:flow.transcript,answer:flow.answer,source:flow.sttSource,diagnosis:flow.result?.diagnosis ?? null,latencyMs:flow.result?.latencyMs ?? null},location.origin); },[flow]);
   async function speak(text:string, selectedLang=lang) {
     const turn=generation.current;
     try { const adapter=await getTts(selectedLang); if (turn !== generation.current || document.hidden) return "unsupported"; activeTts.current=adapter; if (adapter.voiceAvailable) { await adapter.speak(text,selectedLang); if (turn === generation.current) setTtsSource(adapter.source); return adapter.source; } } catch { /* Visual flow remains available. */ }
@@ -79,17 +86,31 @@ export default function StudentExperience() {
   }
   function sample(text:string) {
     if (tapLock.current) return; tapLock.current=true;
+    usedDemoInput.current=true;
     if (flow.stage === "followUpListening") { dispatch({type:"FOLLOWUP_HEARD",text,now:Date.now(),lang}); void speak(t.praise); return; }
     if (flow.stage === "error") dispatch({type:"RETRY"});
     dispatch({type:"LISTEN"}); dispatch({type:"HEARD",text,source:"demo",now:Date.now(),lang}); if (flow.retries >= 1 && (text.trim().length < 3 || extractAnswer(text,q,lang).value === null)) void speak(t.teacherWillCheck);
   }
   function next() {
     if (!flow.result || tapLock.current) return; tapLock.current=true;
-    if (flow.index === questions.length-1 && studentId.current) addSession({id:studentId.current,lang,completedAt:new Date().toISOString(),results:[...flow.results,flow.result]});
+    if (flow.index === questions.length-1 && studentId.current) {
+      const results=[...flow.results,flow.result];
+      const presenter=new URLSearchParams(location.search).get("presenter") === "1";
+      if (!presenter || (!usedDemoInput.current && !results.some(result=>result.sttSource === "demo"))) addSession({id:studentId.current,lang,completedAt:new Date().toISOString(),results});
+    }
     dispatch({type:"NEXT"});
     if (flow.index + 1 < questions.length) void speak(questions[flow.index+1][lang]);
   }
-  function reset() { generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); studentId.current=nextStudentId(); dispatch({type:"RESET"}); }
+  function reset() { generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); studentId.current=nextStudentId(); usedDemoInput.current=false; if (presenterInput) { setPresenterInput(false); setDemo(!available); } dispatch({type:"RESET"}); }
+  commandRef.current=(data)=>{
+    if (data.action === "lang" && (data.value === "hi" || data.value === "en")) changeLang(data.value);
+    if (data.action === "case" && ["14 ji","24 ji","26 ji",""].includes(data.value ?? "invalid")) {
+      generation.current++; activeStt.current?.cancel(); activeTts.current?.cancel(); tapLock.current=false; usedDemoInput.current=false; studentId.current=nextStudentId(); setDemo(true); setPresenterInput(true); setPendingSample(data.value ?? ""); setPendingCount(data.value === "" ? 2 : 1); dispatch({type:"RESET"}); dispatch({type:"START"});
+    }
+    if (data.action === "followup" && flow.stage === "followUpListening") { tapLock.current=false; sample(`${q.correct} ji`); }
+  };
+  sampleRef.current=sample;
+  useEffect(()=>{ if (pendingSample !== null && pendingCount > 0 && flow.stage === "askingQuestion" && flow.index === 0) { sampleRef.current(pendingSample); setPendingCount(n=>n-1); if (pendingCount === 1) setPendingSample(null); } },[pendingSample,pendingCount,flow.stage,flow.index]);
   const busy=["listening","transcribing","diagnosing","followUpSpeaking"].includes(flow.stage) || followListening;
   const canSample=demo && ["askingQuestion","error","followUpListening"].includes(flow.stage);
   const last=flow.result ?? flow.results.at(-1);
@@ -107,7 +128,7 @@ export default function StudentExperience() {
         {!busy && <p className="text-lg font-bold">{flow.stage === "followUpListening" ? t.followUp : t.listen}</p>}
         {!busy && !demo && <button onClick={()=>setDemo(true)} className={`${button} border-2 border-slate-900 bg-white text-base`}>{t.demo}</button>}
         {!busy && demo && available && <button onClick={()=>setDemo(false)} className={`${button} border-2 border-slate-900 bg-white text-base`}>{t.useMic}</button>}
-        {canSample && <div className="w-full"><h2 className="text-center text-lg font-black">{t.demo} · {t.demoNote}</h2><div className="mt-3 grid grid-cols-2 gap-3">{sampleOptions.map(([label,value])=><button key={label} onClick={()=>sample(value)} className={`${button} border-2 border-slate-800 bg-white text-base`}>{label}</button>)}</div></div>}
+        {canSample && (!presenterInput || flow.index > 0) && <div className="w-full"><h2 className="text-center text-lg font-black">{t.demo} · {t.demoNote}</h2><div className="mt-3 grid grid-cols-2 gap-3">{sampleOptions.map(([label,value])=><button key={label} onClick={()=>sample(value)} className={`${button} border-2 border-slate-800 bg-white text-base`}>{label}</button>)}</div></div>}
       </div>}
     </section>}
     <footer className="pt-3 text-center text-sm font-semibold text-slate-700">{t.audioNote}{debug && last && <div className="mt-2 break-words text-xs">stt: {last.sttSource || "none"} · tts: {lastTtsSource} · provider: {last.provider} · latencyMs: {last.latencyMs}</div>}</footer>

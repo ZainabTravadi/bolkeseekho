@@ -18,7 +18,7 @@ export default function TeacherExperience() {
   const t=teacherCopy[lang];
   useEffect(()=>{
     try { const saved=localStorage.getItem("bolkeseekho.lang"); if (saved === "hi" || saved === "en" || (saved === "gu" && guEnabled)) setLang(saved); } catch { /* Default language remains available. */ }
-    const sessions=liveClass(listSessions()); setLive(sessions); setMode(sessions.length ? "live" : "demo"); setDemo(demoClass());
+    const sessions=liveClass(listSessions()); setLive(sessions); setMode(new URLSearchParams(location.search).get("presenter") === "1" || sessions.length ? "live" : "demo"); setDemo(demoClass());
     return subscribe(()=>setLive(liveClass(listSessions())));
   },[]);
   useEffect(()=>{ if (!selected) return; const key=(event:KeyboardEvent)=>{ if (event.key === "Escape") setSelected(null); }; window.addEventListener("keydown",key); return ()=>window.removeEventListener("keydown",key); },[selected]);
@@ -26,6 +26,8 @@ export default function TeacherExperience() {
   const sessions=mode === "live" ? live : demo;
   const groups=useMemo(()=>groupClass(sessions),[sessions]), metrics=useMemo(()=>impact(live),[live]), labelled=useMemo(()=>exportLabelled(live),[live]);
   function changeLang(next:Lang) { setLang(next); document.documentElement.lang=next; try { localStorage.setItem("bolkeseekho.lang",next); window.dispatchEvent(new Event("bolkeseekho-language")); } catch { /* Selection stays in memory. */ } }
+  useEffect(()=>{ if (window.parent === window || new URLSearchParams(location.search).get("presenter") !== "1") return; const receive=(event:MessageEvent)=>{ if (event.origin === location.origin && event.source === window.parent && event.data?.type === "bolke-presenter" && event.data.action === "lang" && (event.data.value === "hi" || event.data.value === "en")) { setLang(event.data.value); } }; window.addEventListener("message",receive); return ()=>window.removeEventListener("message",receive); },[]);
+  useEffect(()=>{ if (window.parent === window || new URLSearchParams(location.search).get("presenter") !== "1") return; const key=(event:KeyboardEvent)=>{ if (!event.ctrlKey && !event.metaKey && !event.altKey && !/INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement)?.tagName ?? "")) window.parent.postMessage({type:"bolke-shortcut",key:event.key},location.origin); }; window.addEventListener("keydown",key); return ()=>window.removeEventListener("keydown",key); },[]);
   function changeMode(next:"live"|"demo") { setMode(next); setSelected(null); setConfirmClear(false); }
   function setLabel(id:string,questionId:string,label:Label) { if (mode === "live") overrideLabel(id,questionId,label); else setDemo(current=>applyDemoOverride(current,id,questionId,label)); }
   function download() {

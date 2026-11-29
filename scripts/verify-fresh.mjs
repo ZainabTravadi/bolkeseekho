@@ -55,7 +55,7 @@ try {
   }
   check("container healthcheck", healthy, healthy ? "healthy" : "not healthy within deadline");
   const base = `http://127.0.0.1:${env.PORT}`;
-  for (const path of ["/", "/student", "/teacher", "/api/config", "/manifest.webmanifest"]) {
+  for (const path of ["/", "/student", "/teacher", "/demo", "/api/config", "/manifest.webmanifest"]) {
     try {
       const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(10000) });
       check(`GET ${path}`, response.status === 200, `HTTP ${response.status}`);
