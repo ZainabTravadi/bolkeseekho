@@ -6,6 +6,7 @@ Run `npm run screens:capture` with Node 22 or newer, Docker Compose, and desktop
 
 | File | Route | CSS viewport, pixel scale | What it shows |
 | --- | --- | --- | --- |
+| `home.png` | `/` | 1280 x 800, 2x | Landing page, captured separately from the screenshot script. |
 | `student-question.png` | `/student` | 390 x 844, 2x | First question and mic control. The idle microphone glyph appears as a tiny mark in this headless rendering; retake in desktop Chrome on Windows. |
 | `student-confirm.png` | `/student` | 390 x 844, 2x | Confirmation of scripted answer 24. |
 | `student-followup.png` | `/student` | 390 x 844, 2x | Borrowing follow-up. The listening icon is a recognisable microphone. |

@@ -2,13 +2,15 @@
 
 [![CI](https://github.com/ZainabTravadi/bolkeseekho/actions/workflows/ci.yml/badge.svg)](https://github.com/ZainabTravadi/bolkeseekho/actions/workflows/ci.yml)
 
-A voice-first subtraction activity that helps teachers review a child's likely reasoning.
+<p align="center">
+  <img src="docs/assets/diagrams/Vintage%20Indian%20Teacher%20With%20Book.png" alt="Illustration of a teacher holding a book" width="320">
+</p>
+
+<p align="center">A voice-first subtraction activity that helps teachers review a child's likely reasoning.</p>
 
 ## Why voice
 
 Children can explain their thinking aloud. A spoken explanation can give a teacher more context than a number alone. Speech recognition and rules can still make mistakes, so the teacher decides.
-
-Demo GIF: `docs/demo.gif` (planned; not yet added).
 
 ## Quickstart
 
@@ -60,7 +62,7 @@ Open `/demo` on a laptop. Reset live data with **R** (confirmation required); **
 
 ```mermaid
 flowchart LR
-    A[Student speaks] --> B[Speech adapter] --> C[Confirm number] --> D[/api/diagnose]
+    A[Student speaks] --> B[Speech adapter] --> C[Confirm number] --> D["/api/diagnose"]
     D --> E[Rules first] --> F[Optional LLM refinement]
     F --> G[Follow-up spoken] --> H[Session store] --> I[Teacher class map]
     I --> J[Teacher override] --> K[Export] --> L[Evaluation]
