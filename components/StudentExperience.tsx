@@ -8,6 +8,8 @@ import { studentDiagnosis } from "@/lib/studentDiagnosis";
 import { extractAnswer } from "@/lib/parse";
 import { saveAnswer, nextStudentId } from "@/lib/store";
 import { getStt, getTts } from "@/lib/speech/factory";
+import { retryMessage } from "@/lib/speech/retryMessage";
+import type { RecordingDiagnostics, RecordingIssue } from "@/lib/speech/types";
 import type { Lang } from "@/lib/types";
 import { guEnabled, LanguageSwitcher } from "./LanguageSwitcher";
 
@@ -17,6 +19,8 @@ export default function StudentExperience() {
   const [lang,setLang]=useState<Lang>("hi");
   const [demo,setDemo]=useState(false), [available,setAvailable]=useState<boolean|null>(null), [debug,setDebug]=useState(false), [followListening,setFollowListening]=useState(false);
   const [ttsSource,setTtsSource]=useState("unsupported"), [lastTtsSource,setLastTtsSource]=useState("unsupported");
+  const [recording,setRecording]=useState<RecordingDiagnostics|null>(null), [micLevel,setMicLevel]=useState(0), [recordingIssue,setRecordingIssue]=useState<RecordingIssue|undefined>();
+  const recordingRef=useRef<RecordingDiagnostics|null>(null);
   const [presenterInput,setPresenterInput]=useState(false), [pendingSample,setPendingSample]=useState<string|null>(null), [pendingCount,setPendingCount]=useState(0);
   const commandRef=useRef<(data: { action:string; value?:string })=>void>(()=>{});
   const sampleRef=useRef<(text:string)=>void>(()=>{});
@@ -59,17 +63,21 @@ export default function StudentExperience() {
   function start() { if (tapLock.current) return; tapLock.current=true; studentId.current ??= nextStudentId(); dispatch({type:"START"}); void speak(q[lang]); }
   async function listen(followUp=false) {
     if (tapLock.current && !followUp) return; tapLock.current=true;
+    setRecordingIssue(undefined); if (debug) { recordingRef.current=null; setRecording(null); setMicLevel(0); }
     const turn=generation.current; if (!followUp) dispatch({type:"LISTEN"}); else setFollowListening(true);
     try {
       const adapter=await getStt(lang); activeStt.current=adapter;
       if (turn !== generation.current || document.hidden) return;
       if (!adapter.voiceAvailable) throw new Error("unsupported");
-      const response=await adapter.listen({lang});
+      const response=await adapter.listen({lang,...(debug ? {onLevel:(level:number)=>{if (turn === generation.current) setMicLevel(level);},onDiagnostics:(details:RecordingDiagnostics)=>{if (turn === generation.current) { recordingRef.current=details; setRecording(details); }}} : {})});
       if (turn !== generation.current) return;
+      setRecordingIssue(response.issue);
+      if (debug && !response.diagnostics) setRecording({...recordingRef.current ?? {microphone:"Unavailable",sampleRate:null,durationMs:0,peakRms:0,averageRms:0,silenceStopped:false,silenceStoppedAtMs:null,wavBytes:0,httpStatus:null,error:""},transcript:response.text,source:response.source});
       if (followUp) { dispatch({type:"FOLLOWUP_HEARD",text:response.text,now:Date.now(),lang}); void speak(t.praise); }
       else { dispatch({type:"TRANSCRIBING"}); dispatch({type:"HEARD",text:response.text,source:response.source,now:response.speechEndedAt ?? Date.now(),receivedAt:Date.now(),lang}); if (flow.retries >= 1 && (response.text.trim().length < 3 || extractAnswer(response.text,q,lang).value === null)) void speak(t.teacherWillCheck); }
     } catch (error) {
       if (turn !== generation.current) return;
+      if (debug) setRecording({...recordingRef.current ?? {microphone:"Unavailable",sampleRate:null,durationMs:0,peakRms:0,averageRms:0,silenceStopped:false,silenceStoppedAtMs:null,wavBytes:0,httpStatus:null,transcript:"",source:activeStt.current?.source ?? "unsupported"},error:recordingRef.current?.error || (error instanceof Error ? error.message : "Recording failed")});
       setDemo(true); setAvailable(false);
       dispatch({type:"VOICE_ERROR",denied:error instanceof Error && /permission|not.allowed/i.test(error.message)});
     } finally { if (followUp && turn === generation.current) setFollowListening(false); }
@@ -87,6 +95,7 @@ export default function StudentExperience() {
   }
   function sample(text:string) {
     if (tapLock.current) return; tapLock.current=true;
+    setRecordingIssue(undefined);
     if (flow.stage === "followUpListening") { demoFollowUp.current=true; dispatch({type:"FOLLOWUP_HEARD",text,now:Date.now(),lang}); void speak(t.praise); return; }
     if (flow.stage === "error") dispatch({type:"RETRY"});
     dispatch({type:"LISTEN"}); dispatch({type:"HEARD",text,source:"demo",now:Date.now(),lang}); if (flow.retries >= 1 && (text.trim().length < 3 || extractAnswer(text,q,lang).value === null)) void speak(t.teacherWillCheck);
@@ -117,7 +126,7 @@ export default function StudentExperience() {
       <div className="flex gap-3" aria-label={`${t.progress} ${flow.index+1} / ${questions.length}`}>{questions.map((item,i)=><span key={item.id} aria-hidden="true" className={`h-4 w-4 rounded-full ${i <= flow.index ? "bg-blue-800" : "bg-slate-300"}`} />)}</div>
       <div className="flex w-full items-center justify-center gap-3"><h1 className="text-center text-5xl font-black tracking-tight sm:text-6xl">{q.a} − {q.b}</h1><button onClick={()=>void speak(q[lang])} disabled={busy} aria-label={t.replay} className={`${button} min-w-16 border-2 border-slate-900 bg-white text-2xl disabled:opacity-100`}>🔊</button></div>
       {flow.stage === "confirming" ? <div className="flex w-full flex-1 flex-col items-center justify-center gap-6"><p className="text-center text-3xl font-bold">{t.confirm.replace("{n}",String(flow.answer))}</p><div className="grid w-full grid-cols-2 gap-4"><button onClick={()=>void confirm()} className={`${button} bg-green-800 text-white`}>{t.yes}</button><button onClick={()=>{ if (tapLock.current) return; tapLock.current=true; if (flow.noCount >= 1) void speak(t.teacherWillCheck); dispatch({type:"NO",now:Date.now()}); }} className={`${button} border-2 border-slate-900 bg-white`}>{t.no}</button></div></div> : flow.stage === "showingResult" ? <div className="flex w-full flex-1 flex-col items-center justify-center gap-8"><p role="status" className="text-center text-3xl font-black">{flow.result?.diagnosis.misconception === "needs_review" ? t.teacherWillCheck : t.praise}</p><button onClick={()=>{ setLastTtsSource(ttsSource); next(); }} className={`${button} w-full bg-blue-800 text-white`}>{t.next}</button></div> : <div className="flex w-full flex-1 flex-col items-center justify-center gap-5">
-        {flow.notice && <p role="status" className="text-center text-xl font-bold text-red-800">{flow.notice === "retry" ? t.retry : flow.notice === "ambiguous" ? t.sayAnswer : flow.notice === "micDenied" ? t.micDenied : t.voiceUnavailable}</p>}
+        {flow.notice && <p role="status" className="text-center text-xl font-bold text-red-800">{flow.notice === "retry" ? retryMessage(lang,recordingIssue) : flow.notice === "ambiguous" ? t.sayAnswer : flow.notice === "micDenied" ? t.micDenied : t.voiceUnavailable}</p>}
         {(flow.notice === "micDenied" || flow.notice === "voiceUnavailable" || available === false) && <p className="text-center text-lg font-semibold">{lang === "hi" ? "ब्राउज़र के लॉक चिन्ह से माइक की अनुमति दें या डेमो चुनें।" : lang === "gu" ? "બ્રાઉઝરના લોક ચિહ્નથી માઇક્રોફોનની મંજૂરી આપો અથવા ડેમો પસંદ કરો." : "Use the browser lock icon to allow the microphone, or choose a demo."}</p>}
         {flow.stage === "followUpListening" && <p className="text-center text-xl font-bold">{flow.result?.diagnosis.follow_up_question}</p>}
         {busy ? <div role="status" className="flex flex-col items-center gap-5"><span aria-hidden="true" className={`grid h-28 w-28 place-items-center rounded-full bg-blue-800 text-5xl text-white ${flow.stage === "listening" || followListening ? "motion-safe:animate-pulse" : "motion-safe:animate-spin"}`}>{flow.stage === "listening" || followListening ? "🎙" : "◌"}</span><span className="text-2xl font-bold">{flow.stage === "listening" || followListening ? t.listening : t.thinking}</span></div> : <button onClick={()=>void listen(flow.stage === "followUpListening")} disabled={demo || available === false} aria-label={flow.stage === "followUpListening" ? t.followUp : t.listen} className={`${button} grid min-h-28 min-w-28 place-items-center rounded-full bg-blue-800 text-5xl text-white shadow-lg disabled:bg-slate-700`}>🎙</button>}
@@ -127,6 +136,6 @@ export default function StudentExperience() {
         {canSample && (!presenterInput || flow.index > 0) && <div className="w-full"><h2 className="text-center text-lg font-black">{t.demo} · {t.demoNote}</h2><div className="mt-3 grid grid-cols-2 gap-3">{sampleOptions.map(([label,value])=><button key={label} onClick={()=>sample(value)} className={`${button} border-2 border-slate-800 bg-white text-base`}>{label}</button>)}</div></div>}
       </div>}
     </section>}
-    <footer className="pt-3 text-center text-sm font-semibold text-slate-700">{t.audioNote}{debug && last && <div className="mt-2 break-words text-xs">stt: {last.sttSource || "none"} · tts: {lastTtsSource} · provider: {last.provider} · latencyMs: {last.latencyMs}</div>}</footer>
+    <footer className="pt-3 text-center text-sm font-semibold text-slate-700">{t.audioNote}{debug && <div className="mt-3 rounded-xl border-2 border-slate-700 bg-white p-3 text-left text-sm" aria-label="Recording debug"><strong>Recording debug</strong>{(flow.stage === "listening" || followListening) && <div><span>Mic level</span><div role="meter" aria-label="Microphone level" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100,Math.round(micLevel*1000))} className="h-4 w-full bg-slate-200"><div className="h-full bg-green-700" style={{width:`${Math.min(100,micLevel*1000)}%`}} /></div></div>}{recording ? <dl className="break-words"><div>Microphone: {recording.microphone || "—"}</div><div>Sample rate: {recording.sampleRate ?? "—"} Hz</div><div>Duration: {recording.durationMs} ms</div><div>Peak / average RMS: {recording.peakRms.toFixed(5)} / {recording.averageRms.toFixed(5)}</div><div>Silence stop: {recording.silenceStopped ? `yes, ${recording.silenceStoppedAtMs} ms` : "no"}</div><div>WAV: {recording.wavBytes} bytes</div><div>STT HTTP: {recording.httpStatus ?? "—"}</div><div>Transcript: {recording.transcript || "—"}</div><div>Error: {recording.error || "—"}</div><div>Source: {recording.source}</div></dl> : <p>No recording yet.</p>}{last && <p>stt: {last.sttSource || "none"} · tts: {lastTtsSource} · provider: {last.provider} · latencyMs: {last.latencyMs}</p>}</div>}</footer>
   </main>;
 }
