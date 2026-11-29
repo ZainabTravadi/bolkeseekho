@@ -16,6 +16,7 @@
     "eval:report": "tsx scripts/eval-report.ts",
     "verify:fresh": "node scripts/verify-fresh.mjs",
     "verify:submission": "node scripts/verify-submission.mjs",
+    "screens:capture": "node scripts/capture-screens.mjs",
     "sarvam:smoke": "tsx scripts/sarvam-smoke.ts"
   },
   "dependencies": {
