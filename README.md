@@ -13,14 +13,42 @@ Demo GIF: `docs/demo.gif` (planned; not yet added).
 ## Quickstart
 
 ```sh
-docker compose up --build
+docker compose up
 ```
 
-Open http://localhost:3000. No keys or `.env` file are required. Stop with `docker compose down`.
+Open http://localhost:3000. No keys or `.env` file are required. Use `docker compose up --build` to rebuild; stop with `docker compose down`.
 
 ## Keyless mode vs With keys
 
 Without keys, the app uses browser speech where available, local rules, and Demo voices when speech is unavailable. Browser speech may depend on the browser vendor and network. For optional Sarvam services, copy `.env.example` to `.env` and set `SARVAM_API_KEY` locally; never commit it. `SARVAM_STT_MODEL`, `SARVAM_TTS_MODEL`, and `SARVAM_CHAT_MODEL` select models. `DIAGNOSE_PROVIDER=rules` is the default; `sarvam` enables optional chat refinement when a key exists. `NEXT_PUBLIC_ENABLE_GU=true` enables experimental Gujarati at build time. All are optional.
+
+## Environment variables
+
+All application settings are optional; keyless mode works without any variables.
+
+| Name | Required | Default | Where used | Purpose | Secret? |
+| --- | --- | --- | --- | --- | --- |
+| `SARVAM_API_KEY` | No | Empty | `lib/speech/server.ts`, `app/api/` | Enable optional Sarvam services | Yes |
+| `SARVAM_STT_MODEL` | No | `saaras:v4` | `lib/speech/server.ts` | Speech recognition model | No |
+| `SARVAM_TTS_MODEL` | No | `bulbul:v4-flash` | `lib/speech/server.ts` | Speech synthesis model | No |
+| `SARVAM_CHAT_MODEL` | No | `sarvam-105b` | `lib/speech/server.ts` | Optional chat model | No |
+| `DIAGNOSE_PROVIDER` | No | `rules` | `app/api/diagnose/route.ts` | Set `sarvam` for eligible refinements | No |
+| `NEXT_PUBLIC_ENABLE_GU` | No | `false` | `components/LanguageSwitcher.tsx`, `docker-compose.yml` | Experimental Gujarati at build time | No |
+| `PORT` | No | `3000` | `docker-compose.yml`, `Dockerfile` | Compose host port; container listens on 3000 | No |
+| `LOCALAPPDATA` | No | Set by Windows | `scripts/verify-fresh.mjs` | Find Docker CLI on Windows | No |
+
+## API keys
+
+The only application API key is `SARVAM_API_KEY`. It is optional and used on the server, never sent to the browser. Copy `.env.example` to `.env` and set it locally; never commit it.
+
+## For judges: 2-minute tour
+
+Open `/demo` on a laptop. Reset live data with **R** (confirmation required); **1**, **2**, **3**, **4** select demo inputs 14, 24, 26 and empty for the first question. **L** changes language and **C** toggles clean mode. Confirm the number in the student pane, then follow the real flow. Captions report the transcript, understood number and actual diagnosis when available. The teacher pane's Presenter mode includes labelled demo input; Live and export exclude it. See `components/Presenter.tsx`.
+
+## Links
+
+- Demo video: (added at submission)
+- Pitch deck: (added at submission)
 
 ## Try it in 60 seconds
 
@@ -96,7 +124,7 @@ Additional unverified aliases: ચુંમાળીસ, છેતાળીસ, 
 
 ## Scripts
 
-`npm run dev`, `build`, `start`, `lint`, `typecheck`, `test`, `eval`, `eval:report`, and `sarvam:smoke` (the last skips if no key is provided). See `package.json` for exact commands.
+`npm run dev`, `build`, `start`, `lint`, `typecheck`, `test`, `eval`, `eval:report`, `verify:fresh`, `verify:submission`, and `sarvam:smoke` (the last skips if no key is provided). See `package.json` for exact commands.
 
 ## Tech stack
 

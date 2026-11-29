@@ -1,0 +1,9 @@
+sequenceDiagram
+ Child->>Student: Speak or choose demo input
+ Student->>Speech: Transcribe
+ Student->>Child: Confirm number
+ Student->>API: Diagnose
+ API->>Rules: Evaluate signatures
+ API-->>Student: Likely reason
+ Student->>Store: Save answer
+ Store-->>Teacher: Notify update

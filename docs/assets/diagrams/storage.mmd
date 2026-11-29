@@ -1,0 +1,7 @@
+flowchart LR
+ A[Audio in memory] --> B[Text transcript]
+ B --> C[Browser localStorage]
+ C --> D[Teacher view]
+ D --> E[Labelled export]
+ A -. keyed STT .-> F[Sarvam]
+ B -. keyed TTS or chat .-> F

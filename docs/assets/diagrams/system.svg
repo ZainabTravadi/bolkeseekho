@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#fffbeb"/>
+<text x="120" y="180" font-family="Arial" font-size="70" font-weight="bold" fill="#020618">System</text>
+<rect x="100" y="400" width="290" height="180" rx="24" fill="#193cb8"/><text x="245" y="500" text-anchor="middle" font-family="Arial" font-size="30" fill="#ffffff">Student</text>
+<rect x="420" y="400" width="290" height="180" rx="24" fill="#193cb8"/><text x="565" y="500" text-anchor="middle" font-family="Arial" font-size="30" fill="#ffffff">Speech adapters</text>
+<rect x="740" y="400" width="290" height="180" rx="24" fill="#193cb8"/><text x="885" y="500" text-anchor="middle" font-family="Arial" font-size="30" fill="#ffffff">Rules / optional chat</text>
+<rect x="1060" y="400" width="290" height="180" rx="24" fill="#193cb8"/><text x="1205" y="500" text-anchor="middle" font-family="Arial" font-size="30" fill="#ffffff">Browser store</text>
+<rect x="1380" y="400" width="290" height="180" rx="24" fill="#193cb8"/><text x="1525" y="500" text-anchor="middle" font-family="Arial" font-size="30" fill="#ffffff">Teacher</text>
+</svg>

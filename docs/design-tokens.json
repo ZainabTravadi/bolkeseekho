@@ -1,0 +1,496 @@
+{
+  "tailwind_version": "4.3.5",
+  "method": "Tailwind theme.css OKLCH converted to clipped sRGB; usage counts are source occurrences, not rendered pixels",
+  "colors": [
+    {
+      "hex": "#1447e6",
+      "opacity": 100,
+      "classes": [
+        "blue-700"
+      ],
+      "files": [
+        "app/page.tsx",
+        "components/LanguageSwitcher.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "outline"
+      ],
+      "usage_count": 6
+    },
+    {
+      "hex": "#ffffff",
+      "opacity": 100,
+      "classes": [
+        "literal",
+        "white"
+      ],
+      "files": [
+        "app/page.tsx",
+        "components/AppBoundary.tsx",
+        "components/LanguageSwitcher.tsx",
+        "components/Presenter.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx",
+        "public/icon.svg"
+      ],
+      "roles": [
+        "bg",
+        "literal",
+        "text"
+      ],
+      "usage_count": 40
+    },
+    {
+      "hex": "#1d293d",
+      "opacity": 100,
+      "classes": [
+        "slate-800"
+      ],
+      "files": [
+        "app/page.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border"
+      ],
+      "usage_count": 6
+    },
+    {
+      "hex": "#fffbeb",
+      "opacity": 100,
+      "classes": [
+        "amber-50",
+        "literal"
+      ],
+      "files": [
+        "app/manifest.ts",
+        "components/AppBoundary.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "literal"
+      ],
+      "usage_count": 7
+    },
+    {
+      "hex": "#1e40af",
+      "opacity": 100,
+      "classes": [
+        "literal"
+      ],
+      "files": [
+        "app/manifest.ts",
+        "public/icon.svg"
+      ],
+      "roles": [
+        "literal"
+      ],
+      "usage_count": 2
+    },
+    {
+      "hex": "#1d4ed8",
+      "opacity": 100,
+      "classes": [
+        "literal"
+      ],
+      "files": [
+        "app/globals.css"
+      ],
+      "roles": [
+        "literal"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#020618",
+      "opacity": 100,
+      "classes": [
+        "slate-950"
+      ],
+      "files": [
+        "components/AppBoundary.tsx",
+        "components/LanguageSwitcher.tsx",
+        "components/NetworkBadge.tsx",
+        "components/Presenter.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "text"
+      ],
+      "usage_count": 7
+    },
+    {
+      "hex": "#193cb8",
+      "opacity": 100,
+      "classes": [
+        "blue-800"
+      ],
+      "files": [
+        "components/AppBoundary.tsx",
+        "components/StudentExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 7
+    },
+    {
+      "hex": "#0f172b",
+      "opacity": 100,
+      "classes": [
+        "slate-900"
+      ],
+      "files": [
+        "components/LanguageSwitcher.tsx",
+        "components/Presenter.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border"
+      ],
+      "usage_count": 11
+    },
+    {
+      "hex": "#fee685",
+      "opacity": 100,
+      "classes": [
+        "amber-200"
+      ],
+      "files": [
+        "components/NetworkBadge.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#314158",
+      "opacity": 100,
+      "classes": [
+        "slate-700"
+      ],
+      "files": [
+        "components/Presenter.tsx",
+        "components/StudentExperience.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border",
+        "text"
+      ],
+      "usage_count": 9
+    },
+    {
+      "hex": "#155dfc",
+      "opacity": 100,
+      "classes": [
+        "blue-600"
+      ],
+      "files": [
+        "components/Presenter.tsx"
+      ],
+      "roles": [
+        "outline"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#f1f5f9",
+      "opacity": 100,
+      "classes": [
+        "slate-100"
+      ],
+      "files": [
+        "components/Presenter.tsx",
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 3
+    },
+    {
+      "hex": "#62748e",
+      "opacity": 100,
+      "classes": [
+        "slate-500"
+      ],
+      "files": [
+        "components/Presenter.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border"
+      ],
+      "usage_count": 2
+    },
+    {
+      "hex": "#bb4d00",
+      "opacity": 100,
+      "classes": [
+        "amber-700"
+      ],
+      "files": [
+        "components/StudentExperience.tsx"
+      ],
+      "roles": [
+        "text"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#cad5e2",
+      "opacity": 100,
+      "classes": [
+        "slate-300"
+      ],
+      "files": [
+        "components/StudentExperience.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border"
+      ],
+      "usage_count": 2
+    },
+    {
+      "hex": "#016630",
+      "opacity": 100,
+      "classes": [
+        "green-800"
+      ],
+      "files": [
+        "components/StudentExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#9f0712",
+      "opacity": 100,
+      "classes": [
+        "red-800"
+      ],
+      "files": [
+        "components/StudentExperience.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border",
+        "text"
+      ],
+      "usage_count": 4
+    },
+    {
+      "hex": "#e2e8f0",
+      "opacity": 100,
+      "classes": [
+        "slate-200"
+      ],
+      "files": [
+        "components/StudentExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#008236",
+      "opacity": 100,
+      "classes": [
+        "green-700"
+      ],
+      "files": [
+        "components/StudentExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#000000",
+      "opacity": 60,
+      "classes": [
+        "black"
+      ],
+      "files": [
+        "components/TeacherDrawer.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#1c398e",
+      "opacity": 100,
+      "classes": [
+        "blue-900"
+      ],
+      "files": [
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg",
+        "border",
+        "ring"
+      ],
+      "usage_count": 12
+    },
+    {
+      "hex": "#eff6ff",
+      "opacity": 100,
+      "classes": [
+        "blue-50"
+      ],
+      "files": [
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 2
+    },
+    {
+      "hex": "#7b3306",
+      "opacity": 100,
+      "classes": [
+        "amber-900"
+      ],
+      "files": [
+        "components/TeacherDrawer.tsx",
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "text"
+      ],
+      "usage_count": 2
+    },
+    {
+      "hex": "#973c00",
+      "opacity": 100,
+      "classes": [
+        "amber-800"
+      ],
+      "files": [
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "border"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#fef3c6",
+      "opacity": 100,
+      "classes": [
+        "amber-100"
+      ],
+      "files": [
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#461901",
+      "opacity": 100,
+      "classes": [
+        "amber-950"
+      ],
+      "files": [
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "text"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#fe9a00",
+      "opacity": 100,
+      "classes": [
+        "amber-500"
+      ],
+      "files": [
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "ring"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#82181a",
+      "opacity": 100,
+      "classes": [
+        "red-900"
+      ],
+      "files": [
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "text"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#fef2f2",
+      "opacity": 100,
+      "classes": [
+        "red-50"
+      ],
+      "files": [
+        "components/TeacherExperience.tsx"
+      ],
+      "roles": [
+        "bg"
+      ],
+      "usage_count": 1
+    },
+    {
+      "hex": "#fbbf24",
+      "opacity": 100,
+      "classes": [
+        "literal"
+      ],
+      "files": [
+        "public/icon.svg"
+      ],
+      "roles": [
+        "literal"
+      ],
+      "usage_count": 1
+    }
+  ]
+}

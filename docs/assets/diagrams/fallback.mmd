@@ -1,0 +1,5 @@
+flowchart LR
+ A[Keyed server speech] -->|failure or offline| B[Browser speech]
+ B -->|unavailable| C[Demo input]
+ D[Rules] -->|eligible and configured| E[Optional chat]
+ E -->|invalid or unavailable| D

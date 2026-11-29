@@ -10,6 +10,8 @@ const temp = await mkdtemp(join(tmpdir(), "bolke-fresh-"));
 const clone = join(temp, "repo");
 const project = `bolkefresh${process.pid}${Date.now()}`;
 const env = { ...process.env, NEXT_PUBLIC_ENABLE_GU: "false" };
+for (const name of ["SARVAM_API_KEY", "DIAGNOSE_PROVIDER", "SARVAM_STT_MODEL", "SARVAM_TTS_MODEL", "SARVAM_CHAT_MODEL"]) delete env[name];
+const plain = process.argv.includes("--plain");
 if (process.platform === "win32" && process.env.LOCALAPPDATA) {
   const dockerBin = join(process.env.LOCALAPPDATA, "Programs", "DockerDesktop", "resources", "bin");
   if (existsSync(dockerBin)) env.Path = `${dockerBin};${env.Path ?? env.PATH ?? ""}`;
@@ -37,8 +39,8 @@ try {
   do { env.PORT = String(await freePort()); } while (env.PORT === "3000");
   check("isolated host port", true, env.PORT);
   const compose = ["compose"];
-  await command("docker", [...compose, "up", "--build", "-d"], clone);
-  check("docker compose up --build -d", true);
+  await command("docker", [...compose, "up", ...(plain ? [] : ["--build"]), "-d"], clone);
+  check(plain ? "docker compose up -d" : "docker compose up --build -d", true);
   const container = await command("docker", [...compose, "ps", "-q", "app"], clone);
   const imageId = await command("docker", ["inspect", "--format", "{{.Image}}", container], clone);
   const imageUser = await command("docker", ["image", "inspect", "--format", "{{.Config.User}}", imageId], clone);
